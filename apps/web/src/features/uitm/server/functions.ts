@@ -1,4 +1,4 @@
-import { env } from "cloudflare:workers";
+import { getInMemoryStorage } from "~/server/functions/utils";
 import { createServerFn } from "@tanstack/react-start";
 import { UiTMScraper } from "@weekview/uitm-scraper";
 import { CloudflareD1Storage } from "~/server/platform/cloudflare";
@@ -20,7 +20,9 @@ declare global {
 }
 
 const scraper = new UiTMScraper({
-	storage: new CloudflareD1Storage(env.D1),
+	storage: import.meta.env.DEPLOY_PLATFORM === "node"
+		? getInMemoryStorage().asStorageAdapter()
+		: new CloudflareD1Storage((await import("cloudflare:workers")).env.D1),
 });
 
 export const getCampuses = createServerFn({ method: "GET" })

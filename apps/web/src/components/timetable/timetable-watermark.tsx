@@ -1,4 +1,4 @@
-import { Heart, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "~/components/brand/logo";
 import { Button } from "~/components/ui/button";

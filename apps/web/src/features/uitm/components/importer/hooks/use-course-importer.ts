@@ -66,7 +66,6 @@ function useImportState(importerOpen: boolean): ImportState {
 			setCourseProgress([]);
 			setProgressDialogOpen(false);
 			setCancelRequested(false);
-			cancelRequestedRef.current = false;
 		}
 	}
 
@@ -331,7 +330,7 @@ export function useCourseImporter(options: {
 			state.setCourseProgress([]);
 			state.setCampusInfo({});
 			state.setImportPhase("idle");
-			state.cancelRequestedRef.current = false;
+			cancelRequestedRef.current = false;
 			state.setCancelRequested(false);
 			state.setProgressDialogOpen(true);
 			try {
@@ -340,7 +339,7 @@ export function useCourseImporter(options: {
 				// handled via mutation & progress state
 			}
 		},
-		[importMutation, state],
+		[cancelRequestedRef, importMutation, state],
 	);
 
 	const { successCount, errorCount } = useMemo(

@@ -15,7 +15,7 @@ A fast, fully-typed screen scraping library to fetch and parse UiTM course, camp
 This is an internal package in the monorepo workspace. To use it in another package:
 
 ```bash
-pnpm add @weekview/uitm-scraper --workspace
+bun add '@weekview/uitm-scraper@workspace:*'
 ```
 
 ## Usage
@@ -83,6 +83,6 @@ The library uses `node-html-parser` for DOM traversal and `tough-cookie` for ses
 ## Development
 
 ```bash
-pnpm build      # Build the package
-pnpm typecheck  # Run type checking
+bun run build      # Build the package
+bun run typecheck  # Run type checking
 ```

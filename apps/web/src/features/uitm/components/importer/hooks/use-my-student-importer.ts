@@ -51,6 +51,12 @@ export function useMyStudentImporter(): UseMyStudentImporterResult {
 		applyCancellation();
 	};
 
+	const ensureNotCancelled = () => {
+		if (!cancelRequestedRef.current) return;
+		applyCancellation();
+		throw new Error(CANCELLED_MESSAGE);
+	};
+
 	const importMutation = useMutation<
 		{ successes: ImportSuccess[]; failures: ImportFailure[] },
 		Error,
@@ -63,12 +69,6 @@ export function useMyStudentImporter(): UseMyStudentImporterResult {
 			}
 
 			setImportPhase("fetching");
-			const ensureNotCancelled = () => {
-				if (!cancelRequestedRef.current) return;
-				applyCancellation();
-				throw new Error(CANCELLED_MESSAGE);
-			};
-
 			ensureNotCancelled();
 
 			const groups = await fetchMyStudentTimetable({

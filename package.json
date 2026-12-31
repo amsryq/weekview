@@ -2,17 +2,22 @@
 	"name": "weekview-monorepo",
 	"private": true,
 	"type": "module",
-	"packageManager": "pnpm@10.32.1",
+	"packageManager": "bun@1.5.0",
 	"scripts": {
-		"dev": "pnpm -F web dev",
-		"build": "pnpm -F web build",
+		"dev": "bun run --filter web dev",
+		"build": "bun run --filter web build",
 		"lint": "oxlint",
 		"lint:write": "oxlint --fix",
-		"typecheck": "pnpm -r typecheck",
-		"db:up": "pnpm -F web db:up"
+		"typecheck": "bun run --workspaces typecheck",
+		"db:up": "bun run --filter web db:up"
 	},
 	"devDependencies": {
-		"@oxlint/plugins": "1.78.0",
-		"oxlint": "1.78.0"
-	}
+		"@oxlint/plugins": "1.100.0",
+		"oxlint": "1.100.0",
+		"tsrs": "^7.1.1"
+	},
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	]
 }

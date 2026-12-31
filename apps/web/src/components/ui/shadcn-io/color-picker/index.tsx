@@ -1,5 +1,5 @@
 import * as Slider from "@radix-ui/react-slider";
-import Color from "color";
+import parseColor from "color";
 import { PipetteIcon } from "lucide-react";
 import {
 	type ComponentProps,
@@ -52,9 +52,9 @@ export const useColorPicker = () => {
 };
 
 export type ColorPickerProps = HTMLAttributes<HTMLDivElement> & {
-	value?: Parameters<typeof Color>[0];
-	defaultValue?: Parameters<typeof Color>[0];
-	onChange?: (value: Parameters<typeof Color.rgb>[0]) => void;
+	value?: Parameters<typeof parseColor>[0];
+	defaultValue?: Parameters<typeof parseColor>[0];
+	onChange?: (value: Parameters<typeof parseColor.rgb>[0]) => void;
 };
 
 export const ColorPicker = ({
@@ -64,21 +64,11 @@ export const ColorPicker = ({
 	className,
 	...props
 }: ColorPickerProps) => {
-	const selectedColor = Color(value);
-	const defaultColor = Color(defaultValue);
-
-	const [hue, setHue] = useState(
-		selectedColor.hue() || defaultColor.hue() || 0,
-	);
-	const [saturation, setSaturation] = useState(
-		selectedColor.saturationl() || defaultColor.saturationl() || 100,
-	);
-	const [lightness, setLightness] = useState(
-		selectedColor.lightness() || defaultColor.lightness() || 50,
-	);
-	const [alpha, setAlpha] = useState(
-		selectedColor.alpha() * 100 || defaultColor.alpha() * 100,
-	);
+	const selectedColor = parseColor(value ?? defaultValue);
+	const [hue, setHue] = useState(selectedColor.hue());
+	const [saturation, setSaturation] = useState(selectedColor.saturationl());
+	const [lightness, setLightness] = useState(selectedColor.lightness());
+	const [alpha, setAlpha] = useState(selectedColor.alpha() * 100);
 	const [mode, setMode] = useState("hex");
 
 	// Store onChange in a ref to avoid it being a dependency
@@ -87,22 +77,21 @@ export const ColorPicker = ({
 		onChangeRef.current = onChange;
 	});
 
-	// Update color when controlled value changes
-	useEffect(() => {
-		if (value) {
-			const color = Color(value);
-			const [h, s, l] = color.hsl().array();
-
+	const [previousValue, setPreviousValue] = useState(value);
+	if (value !== previousValue) {
+		setPreviousValue(value);
+		if (value !== undefined) {
+			const [h, s, l] = selectedColor.hsl().array();
 			setHue(h);
 			setSaturation(s);
 			setLightness(l);
-			setAlpha(color.alpha() * 100);
+			setAlpha(selectedColor.alpha() * 100);
 		}
-	}, [value]);
+	}
 
 	// Memoize the current color to avoid recalculating on every render
 	const currentColor = useMemo(
-		() => Color.hsl(hue, saturation, lightness).alpha(alpha / 100),
+		() => parseColor.hsl(hue, saturation, lightness).alpha(alpha / 100),
 		[hue, saturation, lightness, alpha],
 	);
 
@@ -291,7 +280,7 @@ export const ColorPickerEyeDropper = ({
 			// @ts-expect-error - EyeDropper API is experimental
 			const eyeDropper = new EyeDropper();
 			const result = await eyeDropper.open();
-			const color = Color(result.sRGBHex);
+			const color = parseColor(result.sRGBHex);
 			const [h, s, l] = color.hsl().array();
 
 			setHue(h);
@@ -375,7 +364,7 @@ export const ColorPickerFormat = ({
 }: ColorPickerFormatProps) => {
 	const { hue, saturation, lightness, alpha, mode } = useColorPicker();
 	const color = useMemo(
-		() => Color.hsl(hue, saturation, lightness, alpha / 100),
+		() => parseColor.hsl(hue, saturation, lightness, alpha / 100),
 		[hue, saturation, lightness, alpha],
 	);
 

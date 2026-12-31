@@ -1,3 +1,4 @@
+import { useSupporterStatus } from "~/lib/hooks/user";
 import { LoaderCircleIcon, RefreshCw } from "lucide-react";
 import { ReactNode } from "react";
 import { signOut, useSession } from "~/lib/auth/auth-client";
@@ -36,6 +37,9 @@ function AccountManagerPanel() {
 	const session = useSession({
 		refetchOnWindowFocus: "always",
 	});
+
+	const supporterUntil = session.data?.user.supporterUntil;
+	const isSupporter = useSupporterStatus(supporterUntil);
 
 	if (session.isPending) {
 		return (
@@ -77,11 +81,6 @@ function AccountManagerPanel() {
 			</SignIn>
 		);
 	}
-
-	const supporterUntil = session.data.user.supporterUntil;
-	const isSupporter = supporterUntil
-		? supporterUntil.getTime() > Date.now()
-		: false;
 
 	return (
 		<div className="flex flex-col justify-center items-center text-center gap-4 py-4">

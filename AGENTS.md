@@ -1,5 +1,5 @@
 # Task Completion Requirements
-- Always run `pnpm lint:write` and `pnpm typecheck` before considering the task is completed (if any edits were made).
+- Always run `bun run lint:write` and `bun run typecheck` before considering the task is completed (if any edits were made).
 
 # Project Snapshot
 Weekview is an SPA for generating weekly schedules for students.

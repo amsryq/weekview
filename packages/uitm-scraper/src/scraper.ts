@@ -75,13 +75,11 @@ export async function fetchIcress(
 	}
 
 	const setCookieHeaders = response.headers.getSetCookie();
-	if (setCookieHeaders.length > 0) {
-		for (const cookieStr of setCookieHeaders) {
-			try {
-				await jar.setCookie(cookieStr, url);
-			} catch (error) {
-				console.warn("Failed to set cookie:", cookieStr, error);
-			}
+	for (const cookieStr of setCookieHeaders) {
+		try {
+			await jar.setCookie(cookieStr, url);
+		} catch (error) {
+			console.warn("Failed to set cookie:", cookieStr, error);
 		}
 	}
 

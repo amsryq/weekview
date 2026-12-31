@@ -39,7 +39,6 @@ export function FitText({
 	const textElementRef = useRef<HTMLDivElement>(null);
 	const [currentFontSize, setCurrentFontSize] = useState(fontSize);
 
-	// oxlint-disable-next-line react/exhaustive-deps
 	useLayoutEffect(() => {
 		const adjustFontSize = () => {
 			if (!textElementRef.current) return;
@@ -82,6 +81,8 @@ export function FitText({
 		return () => {
 			observer.disconnect();
 		};
+		// Text changes can affect overflow without resizing the container.
+		// oxlint-disable-next-line react/exhaustive-effect-dependencies
 	}, [children, fontSize, minFontSize]);
 
 	return (

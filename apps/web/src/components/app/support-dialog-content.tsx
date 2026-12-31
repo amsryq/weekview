@@ -1,6 +1,6 @@
+import { GithubIcon } from "~/components/brand/github-icon";
 import {
 	ExternalLinkIcon,
-	GithubIcon,
 	HeartIcon,
 	LoaderCircle,
 	Share2Icon,
@@ -15,7 +15,7 @@ import {
 import { Separator } from "~/components/ui/separator";
 import { Twemoji } from "~/components/ui/twemoji";
 import { ENABLE_AUTH_PAYWALL } from "~/lib/config/feature-flags";
-import { useUser } from "~/lib/hooks/user";
+import { useSupporterStatus, useUser } from "~/lib/hooks/user";
 import { isString } from "~/lib/utils/predicates";
 import { generateCheckout } from "~/server/functions/stripe";
 
@@ -71,7 +71,7 @@ function PaywallContent({
 function SupporterCheckoutCard() {
 	const [loading, setLoading] = useState(false);
 	const user = useUser();
-	const isSupporter = user?.supporterUntil && user.supporterUntil > new Date();
+	const isSupporter = useSupporterStatus(user?.supporterUntil);
 
 	const onSupport = async () => {
 		try {
