@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import type { ImporterStep } from "./shared";
 
 export type SourceKey = Extract<
@@ -27,30 +27,11 @@ export function setSourceStatusProvider(p: SourceStatusProvider) {
 	provider = p;
 }
 
-export function useSourceStatuses() {
-	const [statuses, setStatuses] =
-		useState<Record<SourceKey, SourceStatus>>(STATIC_SOURCE_STATUS);
-
-	useEffect(() => {
-		let isMounted = true;
-		const result = provider();
-
-		if (result instanceof Promise) {
-			result
-				.then((resolved) => {
-					if (isMounted) setStatuses(resolved);
-				})
-				.catch((error) => {
-					console.error("Failed to fetch source statuses", error);
-				});
-		} else {
-			setStatuses(result);
-		}
-
-		return () => {
-			isMounted = false;
-		};
-	}, []);
-
-	return statuses;
+export function useSourceStatuses(): Record<SourceKey, SourceStatus> {
+	const { data } = useQuery({
+		queryKey: ["uitm", "source-statuses"],
+		queryFn: () => provider(),
+		placeholderData: STATIC_SOURCE_STATUS,
+	});
+	return data ?? STATIC_SOURCE_STATUS;
 }

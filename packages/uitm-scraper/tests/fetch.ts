@@ -50,7 +50,7 @@ async function main() {
 		if (values.type === "schedule") {
 			if (!values.campus || !values.course) {
 				console.error(
-					"Usage for schedule: pnpm test:fetch --campus <campus> --course <course> [--faculty <faculty>]",
+					"Usage for schedule: bun run test:fetch --campus <campus> --course <course> [--faculty <faculty>]",
 				);
 				process.exit(1);
 			}

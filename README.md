@@ -38,27 +38,35 @@ It streamlines timetable creation with direct schedule importing from UiTM porta
 
 ## Getting Started
 
+Use Bun 1.5.0 to install dependencies and run workspace scripts.
+
 1. Install dependencies:
    ```bash
-   pnpm install
+   bun install
    ```
 
 2. Start the development server:
    ```bash
-   pnpm dev
+   bun run dev
    ```
 
 3. Open the application in your browser.
 
 ## Development
 
-- `pnpm dev` starts the web development server.
-- `pnpm build` builds the application for production.
-- `pnpm lint` runs Oxlint and anti-slop linter checks.
-- `pnpm lint:write` automatically fixes fixable lint issues using Oxlint.
-- `pnpm typecheck` performs TypeScript type checking across all workspace packages.
-- `pnpm db:up` starts the local Turso / SQLite database.
+- `bun run dev` starts the web development server.
+- `bun run build` builds the application for production.
+- `bun run lint` runs Oxlint and anti-slop linter checks.
+- `bun run lint:write` automatically fixes fixable lint issues using Oxlint.
+- `bun run typecheck` runs tsrs across all workspace packages, locally and in CI.
+- `bun run db:up` starts the local Turso / SQLite database.
 
 ### License
 
 weekview is licensed under the [MIT License](./LICENSE).
+
+## Deployment targets
+
+The default build targets the `weekview` Cloudflare Worker. Set `CLOUDFLARE_ENV` to `staging` or `production` before building to select a named Worker. Run `bun run cf deploy --prebuilt --dry-run` from `apps/web` to check the build without deploying.
+
+For Node, run `bun run --filter web build:node`. Scraper sessions use process-local memory on Node and D1 on Cloudflare.

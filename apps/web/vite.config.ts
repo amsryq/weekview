@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -8,6 +9,7 @@ import { defineConfig } from "vite";
 const DEPLOY_PLATFORM = process.env.DEPLOY_PLATFORM || "cloudflare";
 
 export default defineConfig({
+	root: realpathSync.native(import.meta.dirname),
 	server: {
 		port: 3000,
 	},

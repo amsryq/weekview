@@ -1,30 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
-// amsryq: vibecoded this function, looks alright to me
+const subscribe = () => () => {};
 
 export function useCookie(name: string): string | undefined {
 	const [cookieValue, setCookieValue] = useState<string | undefined>(undefined);
 
+	const fallback = useSyncExternalStore(
+		subscribe,
+		() => {
+			if ("cookieStore" in window) return undefined;
+			const prefix = name + "=";
+			return document.cookie
+				.split("; ")
+				.find((item) => item.startsWith(prefix))
+				?.slice(prefix.length);
+		},
+		() => undefined,
+	);
+
 	useEffect(() => {
-		// Check if CookieStore API is available
-		if (!("cookieStore" in window)) {
-			console.warn(
-				"CookieStore API not supported, falling back to document.cookie",
-			);
-
-			// Fallback to document.cookie parsing
-			const getCookieFromDocument = () => {
-				const value = `; ${document.cookie}`;
-				const parts = value.split(`; ${name}=`);
-				if (parts.length === 2) {
-					return parts.pop()?.split(";").shift();
-				}
-				return undefined;
-			};
-
-			setCookieValue(getCookieFromDocument());
-			return;
-		}
+		if (!("cookieStore" in window)) return;
 
 		const initializeCookie = async () => {
 			try {
@@ -60,5 +55,5 @@ export function useCookie(name: string): string | undefined {
 		};
 	}, [name]);
 
-	return cookieValue;
+	return fallback ?? cookieValue;
 }

@@ -6,6 +6,5 @@ export const useStyleValidation = () => {
 		(color: string) => HEX_COLOR_REGEX.test(color.trim()),
 		[],
 	);
-	const normalize = useCallback(normalizeHexColor, []);
-	return { isValidHex, normalize };
+	return { isValidHex, normalize: normalizeHexColor };
 };

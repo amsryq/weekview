@@ -1,7 +1,6 @@
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { XIcon } from "lucide-react";
-import { PropsWithChildren, useEffect, useRef, useState } from "react";
-import { useStore } from "zustand";
+import { PropsWithChildren, useEffect, useState } from "react";
 import { Button } from "~/components/ui/button";
 import {
 	Popover,
@@ -12,7 +11,6 @@ import { useCourseManagementSheet } from "~/lib/contexts/course-management-sheet
 import { CourseStore } from "~/lib/stores/course-store";
 
 export function ManageCoursesTooltip({ children }: PropsWithChildren) {
-	const coursesCount = useStore(CourseStore, (s) => s.courses.length);
 	const {
 		_internal: { isOpen: isSheetOpen },
 	} = useCourseManagementSheet();
@@ -25,22 +23,17 @@ export function ManageCoursesTooltip({ children }: PropsWithChildren) {
 	});
 
 	const [hasAddedCourse, setHasAddedCourse] = useState(false);
-	const prevCoursesCountRef = useRef(coursesCount);
-
 	useEffect(() => {
-		if (coursesCount > prevCoursesCountRef.current) {
-			setHasAddedCourse(true);
-		}
-		prevCoursesCountRef.current = coursesCount;
-	}, [coursesCount]);
+		return CourseStore.subscribe((next, previous) => {
+			if (next.courses.length > previous.courses.length) setHasAddedCourse(true);
+		});
+	}, []);
 
 	useEffect(() => {
 		if (hasAddedCourse && !hasDismissed && !isSheetOpen) {
 			// Small delay to let the sheet close animation finish smoothly
 			const timer = setTimeout(() => setIsOpen(true), 300);
 			return () => clearTimeout(timer);
-		} else {
-			setIsOpen(false);
 		}
 	}, [hasAddedCourse, hasDismissed, isSheetOpen]);
 
@@ -54,7 +47,7 @@ export function ManageCoursesTooltip({ children }: PropsWithChildren) {
 
 	return (
 		<Popover
-			open={isOpen}
+			open={isOpen && !isSheetOpen && !hasDismissed}
 			onOpenChange={(open) => {
 				if (!open) handleDismiss();
 			}}

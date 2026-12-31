@@ -17,8 +17,8 @@ Update the extraction logic in `src/scraper.ts` or related files so that the scr
    - Note the sessions, days, and times.
 
 3. **Fetch from the scraper:**
-   - Run `pnpm test:fetch --type campus` and `pnpm test:fetch --type faculty`. This will output a list of campuses and faculties in JSON format.
-   - Run: `pnpm test:fetch --campus <CAMPUS_CODE> --course <COURSE_CODE>`. Use the values from where you got the ground truth to fetch the timetable for a specific course.
+   - Run `bun run test:fetch --type campus` and `bun run test:fetch --type faculty`. This will output a list of campuses and faculties in JSON format.
+   - Run: `bun run test:fetch --campus <CAMPUS_CODE> --course <COURSE_CODE>`. Use the values from where you got the ground truth to fetch the timetable for a specific course.
 
 4. **Diagnose and repair:**
    - Compare JSON output against the browser Ground Truth.

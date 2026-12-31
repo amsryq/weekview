@@ -1,4 +1,4 @@
-// Set UITM_MOCK=true in your .env (or wrangler.jsonc vars) to use dummy data
+// Set UITM_MOCK=true in your .env (or cloudflare.config.ts bindings) to use dummy data
 // when the UiTM server is offline.
 export const MOCK_MODE = import.meta.env.VITE_UITM_MOCK === "true";
 

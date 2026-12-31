@@ -24,14 +24,18 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
-        name: Install pnpm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
 
       - name: Install dependencies
-        run: pnpm install
-      
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck workspaces
+        run: bun run typecheck
+
       - name: Export repository variables
         env:
           REPO_VARS: ${{ toJSON(vars) }}
@@ -39,12 +43,8 @@ jobs:
           echo "$REPO_VARS" | jq -r 'to_entries[] | "\(.key)=\(.value)"' >> "$GITHUB_ENV"
 
       - name: Build
-        run: pnpm run build --filter web
+        run: bun run build
 
       - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
-          packageManager: pnpm
-          workingDirectory: apps/web
+        working-directory: apps/web
+        run: bun run cf deploy --prebuilt
